@@ -1,0 +1,331 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --bg: #f5f0e6;
+  --surface: #fffaf2;
+  --ink: #1f1b16;
+  --muted: #6c6156;
+  --accent: #c86b3c;
+  --accent-deep: #a2542f;
+  --leaf: #415a4d;
+  --border: #e2d8c6;
+  --shadow: 0 18px 40px rgba(25, 20, 16, 0.12);
+  --radius: 24px;
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino", "Book Antiqua", serif;
+  --font-body: "Source Sans 3", "Segoe UI", "Verdana", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(circle at top, #fff6e1 0%, #f3eadb 50%, #ece1cf 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  margin: 0 0 12px;
+}
+
+main {
+  padding: 0 6vw 6vw;
+}
+
+.site-header {
+  padding: 6vw 6vw 2vw;
+  display: grid;
+  gap: 32px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: center;
+}
+
+.brand-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.brand-subtitle {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 520px;
+}
+
+.hero-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 16px;
+}
+
+.hero-card__header {
+  display: flex;
+  gap: 12px;
+}
+
+.pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(200, 107, 60, 0.12);
+  color: var(--accent-deep);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.hero-card__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.hero-card__body {
+  color: var(--muted);
+  margin: 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.tab {
+  background: transparent;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active {
+  background: rgba(65, 90, 77, 0.15);
+  color: var(--leaf);
+}
+
+.view {
+  display: none;
+  margin-top: 24px;
+}
+
+.view.active {
+  display: block;
+  animation: fadeUp 0.6s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+select {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: white;
+  font-size: 1rem;
+}
+
+.primary,
+.ghost {
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-size: 0.95rem;
+}
+
+.primary {
+  background: var(--accent);
+  color: white;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--accent-deep);
+  border: 1px solid rgba(200, 107, 60, 0.4);
+}
+
+.prayer-card {
+  margin-top: 24px;
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  border: 1px solid var(--border);
+}
+
+.prayer-lines {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.prayer-line {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(65, 90, 77, 0.08);
+}
+
+.prayer-line.active {
+  background: rgba(200, 107, 60, 0.2);
+  border: 1px solid rgba(200, 107, 60, 0.4);
+}
+
+.quiz-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 18px;
+}
+
+.quiz-meta {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.quiz-options {
+  display: grid;
+  gap: 12px;
+}
+
+.quiz-option {
+  background: rgba(200, 107, 60, 0.1);
+  border: 1px solid transparent;
+  border-radius: 16px;
+  padding: 12px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.quiz-option.correct {
+  background: rgba(65, 90, 77, 0.2);
+  border-color: rgba(65, 90, 77, 0.4);
+}
+
+.quiz-option.wrong {
+  background: rgba(200, 107, 60, 0.2);
+  border-color: rgba(200, 107, 60, 0.4);
+}
+
+.quiz-feedback {
+  min-height: 24px;
+  color: var(--muted);
+}
+
+.quiz-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.progress-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.progress-card {
+  background: white;
+  border-radius: 18px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+
+.progress-card p {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.tips {
+  margin-top: 28px;
+  background: rgba(65, 90, 77, 0.08);
+  padding: 18px;
+  border-radius: 16px;
+}
+
+.footer-card {
+  margin-top: 32px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid var(--border);
+}
+
+@media (max-width: 720px) {
+  .hero-actions,
+  .toolbar-actions,
+  .quiz-actions {
+    width: 100%;
+  }
+
+  .primary,
+  .ghost {
+    flex: 1 1 auto;
+  }
+}

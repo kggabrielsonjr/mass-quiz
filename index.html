@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mass Prayer Coach</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <p class="brand-eyebrow">Mass Prayer Coach</p>
+        <h1>Learn, Listen, and Practice the Prayers of the Mass</h1>
+        <p class="brand-subtitle">
+          Audio-guided lessons and quick quizzes to build confidence with the core English prayers.
+        </p>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card__header">
+          <span class="pill">Audio ready</span>
+          <span class="pill">Quiz mode</span>
+        </div>
+        <p class="hero-card__title">Start a session</p>
+        <p class="hero-card__body">
+          Pick a prayer, listen to it, and test yourself. The audio uses your device voice.
+        </p>
+        <div class="hero-actions">
+          <button class="primary" data-view="learn">Learn mode</button>
+          <button class="ghost" data-view="quiz">Quiz mode</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <nav class="tabs" aria-label="App modes">
+          <button class="tab active" data-view="learn">Learn</button>
+          <button class="tab" data-view="quiz">Quiz</button>
+          <button class="tab" data-view="progress">Progress</button>
+        </nav>
+
+        <div class="view view--learn active" id="learn">
+          <div class="toolbar">
+            <div>
+              <label for="prayer-select">Prayer focus</label>
+              <select id="prayer-select"></select>
+            </div>
+            <div class="toolbar-actions">
+              <button id="play-audio" class="primary">Play audio</button>
+              <button id="repeat-line" class="ghost">Repeat last line</button>
+            </div>
+          </div>
+
+          <article class="prayer-card" aria-live="polite">
+            <h2 id="prayer-title"></h2>
+            <p id="prayer-context"></p>
+            <div id="prayer-lines" class="prayer-lines"></div>
+          </article>
+        </div>
+
+        <div class="view view--quiz" id="quiz">
+          <div class="quiz-card">
+            <div class="quiz-meta">
+              <span id="quiz-prayer">Prayer</span>
+              <span id="quiz-count">1 / 5</span>
+            </div>
+            <h2 id="quiz-question"></h2>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div class="quiz-feedback" id="quiz-feedback"></div>
+            <div class="quiz-actions">
+              <button id="next-question" class="primary" disabled>Next question</button>
+              <button id="replay-audio" class="ghost">Replay audio</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="view view--progress" id="progress">
+          <div class="progress-grid">
+            <div class="progress-card">
+              <h3>Total quizzes</h3>
+              <p id="stat-quizzes">0</p>
+            </div>
+            <div class="progress-card">
+              <h3>Correct answers</h3>
+              <p id="stat-correct">0</p>
+            </div>
+            <div class="progress-card">
+              <h3>Accuracy</h3>
+              <p id="stat-accuracy">0%</p>
+            </div>
+            <div class="progress-card">
+              <h3>Last session</h3>
+              <p id="stat-last">Not started</p>
+            </div>
+          </div>
+
+          <div class="tips">
+            <h3>Practice ideas</h3>
+            <ul>
+              <li>Play the audio and speak aloud along with the lines.</li>
+              <li>Quiz yourself on two prayers a day for quick recall.</li>
+              <li>Switch voices in your device settings to find a pace you like.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="footer-card">
+        <div>
+          <h2>Need another prayer?</h2>
+          <p>Add or edit prayers in <code>app.js</code> under the <code>PRAYERS</code> list.</p>
+        </div>
+        <div class="footer-actions">
+          <button class="ghost" id="reset-progress">Reset progress</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
